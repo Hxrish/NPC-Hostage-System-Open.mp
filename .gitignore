@@ -1,0 +1,6 @@
+# SA-MP/open.mp compiler outputs
+*.amx
+
+# Temporary files
+*.pwn.bak
+*.txt.log
