@@ -1,10 +1,22 @@
 // =============================================================================
-//  NPC HOSTAGE SYSTEM (SA-MP)
+//  NPC HOSTAGE SYSTEM (open.mp & SA-MP)
 // =============================================================================
 
 #define FILTERSCRIPT
 
-#include <a_samp>
+#if defined __has_include
+    #if __has_include(<open.mp>)
+        #include <open.mp>
+    #else
+        #include <a_samp>
+    #endif
+#else
+    #tryinclude <open.mp>
+    #if !defined OPENMP
+        #include <a_samp>
+    #endif
+#endif
+
 #include <FCNPC>
 #include <GPS>
 #include <sscanf2>
@@ -840,7 +852,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             return 1;
         }
         
-        new npcName[24] = "", msg[128], pName[MAX_PLAYER_NAME];
+        new npcName[MAX_PLAYER_NAME] = "", msg[128], pName[MAX_PLAYER_NAME];
         GetPlayerName(npcid, npcName, sizeof(npcName));
         GetPlayerName(playerid, pName, sizeof(pName));
         
@@ -1107,7 +1119,7 @@ public FCNPC_OnDeath(npcid, killerid, reason)
         new playerid = NPCHostageGlobal[npcid][npcControllerID];
         new slot = NPCHostageGlobal[npcid][npcSlotIndex];
         
-        new npcName[24] = "", msg[128];
+        new npcName[MAX_PLAYER_NAME] = "", msg[128];
         GetPlayerName(npcid, npcName, sizeof(npcName));
         format(msg, sizeof(msg), "* Hostage %s has died/been killed!", npcName);
         SendProximityMessage(npcid, 20.0, 0xE74C3CFF, msg);
@@ -1198,7 +1210,7 @@ CMD:spawnnpc(playerid, params[])
     new Float:sx = x + 2.0 * floatsin(-a, degrees);
     new Float:sy = y + 2.0 * floatcos(-a, degrees);
     
-    new name[32];
+    new name[MAX_PLAYER_NAME];
     format(name, sizeof(name), "Civilian_%d", random(10000));
     
     new npcid = FCNPC_Create(name);
